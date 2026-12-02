@@ -1,10 +1,12 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+import os
 import sqlite3
 
 ROOT = Path(__file__).resolve().parent
-DB_PATH = ROOT / "history.sqlite3"
+# REVIEW_LENS_DB lets tests and deployments point at a different SQLite file.
+DB_PATH = Path(os.environ.get("REVIEW_LENS_DB") or ROOT / "history.sqlite3")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS analyses (
